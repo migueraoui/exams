@@ -50,7 +50,7 @@ window.SITE = {
           { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
         ],
         "1as-st": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: "files/2026-2027/1as-st/fasl-1-solution.pdf" }
         ]
       }
     }
