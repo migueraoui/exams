@@ -189,6 +189,81 @@
       '<div class="files">' + rows + "</div></section>";
   }
 
+  /* ---------- Inline document viewer ---------- */
+  function isImage(u) { return /\.(png|jpe?g|webp|gif)$/i.test(u); }
+
+  function viewer(exam) {
+    var fs = files(exam.solution);
+    var pages = fs.map(function (f) {
+      var url = esc(encodeURI(f.href));
+      return (f.label ? '<div class="file-lbl">' + esc(f.label) + "</div>" : "") +
+        (isImage(f.href)
+          ? '<img class="page" src="' + url + '" alt="" loading="lazy">'
+          : '<div class="pdf" data-src="' + url + '"><div class="page skeleton"></div></div>');
+    }).join("");
+    var dl = esc(encodeURI(fs[0].href));
+    return '<section class="viewer">' +
+      '<div class="viewer-head"><h2>التصحيح النموذجي</h2><span class="badge ok"><i class="fa-solid fa-check"></i>متاح</span></div>' +
+      pages + "</section>" +
+      '<a class="fab" href="' + dl + '" download><i class="fa-solid fa-download"></i><span>تحميل</span></a>';
+  }
+
+  var PDFJS = "assets/vendor/pdfjs/";
+  var pdfjsLoading = null;
+  function loadPdfjs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (!pdfjsLoading) {
+      pdfjsLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = PDFJS + "pdf.min.js";
+        s.onload = function () {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    return pdfjsLoading;
+  }
+
+  var renderToken = 0;
+  function mountViewers() {
+    var token = ++renderToken;
+    var boxes = app.querySelectorAll(".pdf[data-src]");
+    if (!boxes.length) return;
+    loadPdfjs().then(function (lib) {
+      Array.prototype.forEach.call(boxes, function (box) {
+        var src = box.getAttribute("data-src");
+        lib.getDocument({ url: src, cMapUrl: PDFJS + "cmaps/", cMapPacked: true, standardFontDataUrl: PDFJS + "standard_fonts/", disableFontFace: true })
+          .promise.then(function (pdf) {
+            var n = 0;
+            function next() {
+              if (token !== renderToken || ++n > pdf.numPages) return;
+              pdf.getPage(n).then(function (page) {
+                var base = page.getViewport({ scale: 1 });
+                var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+                var cssW = box.clientWidth || 800;
+                var vp = page.getViewport({ scale: Math.max(cssW * dpr, 900) / base.width });
+                var canvas = document.createElement("canvas");
+                canvas.className = "page";
+                canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
+                canvas.style.aspectRatio = base.width + " / " + base.height;
+                if (n === 1) box.innerHTML = "";
+                box.appendChild(canvas);
+                page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise.then(next);
+              });
+            }
+            next();
+          })
+          .catch(function () { fail(box, src); });
+      });
+    }).catch(function () { Array.prototype.forEach.call(boxes, function (b) { fail(b, b.getAttribute("data-src")); }); });
+  }
+  function fail(box, src) {
+    box.innerHTML = '<a class="btn primary" href="' + src + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>فتح الملف</a>';
+  }
+
   function viewExam(year, cid, exam) {
     var c = CLASSES[cid];
     document.title = exam.title + " — " + c.stream;
@@ -200,7 +275,7 @@
         sub: esc(c.stream),
         extra: countdown(exam.date) ? "<div>" + countdown(exam.date) + "</div>" : ""
       }) +
-      '<div class="docs">' + docCard("solution", exam) + "</div>" +
+      (files(exam.solution).length ? viewer(exam) : '<div class="docs">' + docCard("solution", exam) + "</div>") +
       (exam.note ? '<div class="note"><i class="fa-solid fa-circle-info"></i><span>' + esc(exam.note) + "</span></div>" : "");
   }
 
@@ -235,7 +310,9 @@
     root.setProperty("--accent-2", c ? (c.color2 || c.color) : "#7c3aed");
 
     app.innerHTML = '<div class="enter">' + html + "</div>";
+    document.body.classList.toggle("has-fab", !!app.querySelector(".fab"));
     window.scrollTo(0, 0);
+    mountViewers();
   }
 
   /* ---------- Init ---------- */
