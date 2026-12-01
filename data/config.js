@@ -3,7 +3,7 @@
  *  ملف الإعدادات — هذا هو الملف الوحيد الذي تحتاج لتعديله
  * ============================================================
  *
- *  • لإضافة موضوع أو تصحيح: ضع الملف داخل مجلد files/ ثم اكتب مساره
+ *  • لإضافة تصحيح: ضع الملف داخل مجلد files/ ثم اكتب مساره
  *    مكان null.   مثال:  solution: "files/2026-2027/2as-se/t1-solution.pdf"
  *  • ما دامت القيمة null يظهر للتلاميذ: «لم يُنشر بعد».
  *  • الموقع لا يعرض قائمة الأقسام: كل تلميذ يرى فقط الرابط الذي تعطيه له.
@@ -41,16 +41,16 @@ window.SITE = {
       id: "2026-2027",
       classes: {
         "2as-se": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", subject: null, solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
         ],
         "2as-lph": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", subject: null, solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
         ],
         "1as-l": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", subject: null, solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
         ],
         "1as-st": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", subject: null, solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
         ]
       }
     }

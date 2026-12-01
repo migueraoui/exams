@@ -150,7 +150,7 @@
         (e.date ? '<span class="ec-date">' + esc(fmtDate(e.date)) + "</span>" : "") + "</div>" +
         "<h3>" + esc(e.title) + "</h3>" +
         (countdown(e.date) ? '<div style="margin:-4px 0 10px">' + countdown(e.date) + "</div>" : "") +
-        '<div class="ec-status">' + status("subject", e.subject) + status("solution", e.solution) + "</div>" +
+        '<div class="ec-status">' + status("solution", e.solution) + "</div>" +
         '<div class="ec-go"><i class="fa-solid fa-arrow-left"></i></div></a>';
     }).join("");
 
@@ -200,7 +200,7 @@
         sub: esc(c.stream),
         extra: countdown(exam.date) ? "<div>" + countdown(exam.date) + "</div>" : ""
       }) +
-      '<div class="docs">' + docCard("subject", exam) + docCard("solution", exam) + "</div>" +
+      '<div class="docs">' + docCard("solution", exam) + "</div>" +
       (exam.note ? '<div class="note"><i class="fa-solid fa-circle-info"></i><span>' + esc(exam.note) + "</span></div>" : "");
   }
 
