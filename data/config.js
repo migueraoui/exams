@@ -41,13 +41,13 @@ window.SITE = {
       id: "2026-2027",
       classes: {
         "2as-se": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: "files/2026-2027/2as-se/fasl-1-solution.pdf" }
         ],
         "2as-lph": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: "files/2026-2027/2as-lph/fasl-1-solution.pdf" }
         ],
         "1as-l": [
-          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: null }
+          { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: "files/2026-2027/1as-l/fasl-1-solution.pdf" }
         ],
         "1as-st": [
           { id: "exam", term: 1, title: "اختبار الفصل الأول", date: "", solution: "files/2026-2027/1as-st/fasl-1-solution.pdf" }
